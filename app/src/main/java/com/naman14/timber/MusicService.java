@@ -1864,15 +1864,19 @@ public class MusicService extends Service {
     }
 
     public long position() {
-        if (mPlayer.isInitialized()) {
-            return mPlayer.position();
+        synchronized (this) {
+            if (mPlayer != null && mPlayer.isInitialized()) {
+                return mPlayer.position();
+            }
         }
         return -1;
     }
 
     public long duration() {
-        if (mPlayer.isInitialized()) {
-            return mPlayer.duration();
+        synchronized (this) {
+            if (mPlayer != null && mPlayer.isInitialized()) {
+                return mPlayer.duration();
+            }
         }
         return -1;
     }
